@@ -9,6 +9,8 @@ vim.g.loaded_netrwPlugin = 1
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+-- ui2 timeout/maxheight moved to 'messagesopt' in 0.13 (maxheight default 50 = old cmd.height 0.5)
+vim.o.messagesopt = "hit-enter,history:500,progress:c,timeout:5000"
 require("vim._core.ui2").enable({
 	enable = true,
 	msg = {
@@ -40,15 +42,11 @@ require("vim._core.ui2").enable({
 			wmsg = "msg",
 			typed_cmd = "cmd",
 		},
-		cmd = {
-			height = 0.5,
-		},
 		dialog = {
 			height = 0.5,
 		},
 		msg = {
 			height = 0.3,
-			timeout = 5000,
 		},
 		pager = {
 			height = 0.5,
